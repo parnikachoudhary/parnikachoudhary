@@ -1,0 +1,42 @@
+name: Update Cyberpunk HUD
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/generate_hud.py"
+      - ".github/workflows/update-cyber-hud.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-hud:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate Cyber HUD SVG
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_hud.py
+
+      - name: Commit updated HUD
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cyber-hud.svg
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update cyber HUD telemetry"
+            git push
+          fi
