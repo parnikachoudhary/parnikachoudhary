@@ -1,0 +1,201 @@
+<svg xmlns="http://w3.org" viewBox="0 0 920 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0d1323"/>
+    </linearGradient>
+
+    <linearGradient id="violinWood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+
+    <linearGradient id="screenGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
+      .cursor { animation: blink 1s step-end infinite; }
+      @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+      .note1 { animation: float1 4.2s ease-in-out infinite; }
+      .note2 { animation: float2 5.0s ease-in-out infinite; }
+      .note3 { animation: float3 4.6s ease-in-out infinite; }
+      .note4 { animation: float4 5.4s ease-in-out infinite; }
+
+      @keyframes float1 {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+        50% { transform: translate(12px, -14px); opacity: 1; }
+      }
+      @keyframes float2 {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.3; }
+        50% { transform: translate(16px, -18px); opacity: 0.95; }
+      }
+      @keyframes float3 {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.4; }
+        50% { transform: translate(14px, -12px); opacity: 1; }
+      }
+      @keyframes float4 {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.25; }
+        50% { transform: translate(18px, -16px); opacity: 0.9; }
+      }
+
+      .pulseNode { animation: pulse 2.8s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { stroke-opacity: 0.6; }
+        50% { stroke-opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <!-- Main Card Frame -->
+  <rect x="2" y="2" width="916" height="336" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Subtle Background Grid -->
+  <g stroke="#1e293b" stroke-width="0.6" opacity="0.45">
+    <line x1="0" y1="68" x2="920" y2="68"/>
+    <line x1="0" y1="136" x2="920" y2="136"/>
+    <line x1="0" y1="204" x2="920" y2="204"/>
+    <line x1="0" y1="272" x2="920" y2="272"/>
+    <line x1="184" y1="0" x2="184" y2="340"/>
+    <line x1="368" y1="0" x2="368" y2="340"/>
+    <line x1="552" y1="0" x2="552" y2="340"/>
+    <line x1="736" y1="0" x2="736" y2="340"/>
+  </g>
+
+  <!-- ================= LEFT: PIXEL-ART VIOLIN & BOW ================= -->
+  <g transform="translate(48, 22)">
+    <!-- Scroll & Pegbox -->
+    <rect x="64" y="8" width="12" height="10" rx="2" fill="#92400e"/>
+    <rect x="66" y="18" width="8" height="22" fill="#78350f"/>
+    <!-- Tuning Pegs -->
+    <rect x="58" y="22" width="8" height="3" fill="#f59e0b"/>
+    <rect x="74" y="26" width="8" height="3" fill="#f59e0b"/>
+    <rect x="58" y="31" width="8" height="3" fill="#f59e0b"/>
+    <rect x="74" y="35" width="8" height="3" fill="#f59e0b"/>
+
+    <!-- Fingerboard -->
+    <rect x="65" y="40" width="10" height="82" fill="#1e293b"/>
+
+    <!-- Upper Bout (Pixel-stepped blocks) -->
+    <rect x="52" y="96" width="36" height="8" rx="2" fill="url(#violinWood)"/>
+    <rect x="44" y="104" width="52" height="14" rx="3" fill="url(#violinWood)"/>
+    <rect x="40" y="118" width="60" height="16" rx="3" fill="url(#violinWood)"/>
+
+    <!-- C-Bout Waist -->
+    <rect x="48" y="134" width="44" height="22" fill="url(#violinWood)"/>
+
+    <!-- Lower Bout -->
+    <rect x="36" y="156" width="68" height="18" rx="3" fill="url(#violinWood)"/>
+    <rect x="32" y="174" width="76" height="24" rx="4" fill="url(#violinWood)"/>
+    <rect x="38" y="198" width="64" height="14" rx="3" fill="url(#violinWood)"/>
+    <rect x="48" y="212" width="44" height="8" rx="2" fill="url(#violinWood)"/>
+
+    <!-- F-Holes -->
+    <rect x="48" y="148" width="3" height="18" rx="1" fill="#451a03"/>
+    <rect x="89" y="148" width="3" height="18" rx="1" fill="#451a03"/>
+
+    <!-- Bridge & Tailpiece -->
+    <rect x="61" y="164" width="18" height="4" fill="#fde68a"/>
+    <polygon points="64,186 76,186 73,216 67,216" fill="#0f172a"/>
+    <!-- Chinrest -->
+    <ellipse cx="52" cy="204" rx="12" ry="7" fill="#1e293b"/>
+    <!-- Endpin -->
+    <rect x="68" y="220" width="4" height="8" fill="#94a3b8"/>
+
+    <!-- 4 Strings -->
+    <line x1="67" y1="40" x2="67" y2="186" stroke="#e2e8f0" stroke-width="0.9"/>
+    <line x1="69" y1="40" x2="69" y2="186" stroke="#cbd5e1" stroke-width="0.9"/>
+    <line x1="71" y1="40" x2="71" y2="186" stroke="#cbd5e1" stroke-width="0.9"/>
+    <line x1="73" y1="40" x2="73" y2="186" stroke="#94a3b8" stroke-width="0.9"/>
+
+    <!-- Pixel Bow (Vertical alongside violin) -->
+    <rect x="132" y="42" width="4" height="196" rx="1" fill="#b45309"/>
+    <line x1="128" y1="48" x2="128" y2="232" stroke="#f8fafc" stroke-width="1.4"/>
+    <rect x="126" y="228" width="10" height="12" rx="1" fill="#1e293b" stroke="#f59e0b" stroke-width="1"/>
+  </g>
+
+  <!-- ================= CENTER: FLOATING ANIMATED NOTES ================= -->
+  <g class="mono" font-size="20" filter="url(#neonGlow)">
+    <text x="206" y="84" fill="#38bdf8" class="note1">♪</text>
+    <text x="234" y="138" fill="#f59e0b" class="note2">♫</text>
+    <text x="212" y="196" fill="#34d399" class="note3">♩</text>
+    <text x="238" y="248" fill="#a78bfa" class="note4">♬</text>
+  </g>
+
+  <!-- ================= RIGHT: SYSTEMS MONITOR WORKSTATION ================= -->
+  <g transform="translate(278, 22)">
+    <!-- Monitor Bezel -->
+    <rect x="0" y="0" width="606" height="236" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <!-- Inner Screen -->
+    <rect x="10" y="10" width="586" height="216" rx="6" fill="url(#screenGlow)"/>
+
+    <!-- Terminal Titlebar -->
+    <rect x="10" y="10" width="586" height="26" rx="6" fill="#162032"/>
+    <circle cx="26" cy="23" r="4.5" fill="#ef4444"/>
+    <circle cx="42" cy="23" r="4.5" fill="#f59e0b"/>
+    <circle cx="58" cy="23" r="4.5" fill="#10b981"/>
+    <text x="80" y="27" fill="#94a3b8" font-size="11.5" class="mono">parnika@systems:~/workspace — zsh — 120×36</text>
+
+    <!-- Live CLI Prompt & Telemetry -->
+    <text x="24" y="56" fill="#34d399" font-size="12" class="mono">$ ast graph --lang=go,cpp --nhop=2 ./repo | dot -Tsvg</text>
+    <text x="24" y="74" fill="#38bdf8" font-size="11.5" class="mono">[TREE-SITTER] Parsed 1,420 AST symbols in 14.2ms  │  OSS: Jaeger &amp; OTel PRs Merged ✓</text>
+
+    <!-- Call Graph Visualization Box inside Monitor -->
+    <rect x="24" y="86" width="558" height="104" rx="6" fill="#0b1120" stroke="#1e293b" stroke-width="1.2"/>
+
+    <!-- Node 1: main.go -->
+    <rect x="42" y="102" width="118" height="32" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" class="pulseNode"/>
+    <text x="101" y="122" text-anchor="middle" fill="#e0f2fe" font-size="11.5" class="mono">main.go:Run()</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="160" y1="118" x2="212" y2="118" stroke="#38bdf8" stroke-width="1.5"/>
+    <polygon points="212,114 220,118 212,122" fill="#38bdf8"/>
+
+    <!-- Node 2: parser.go -->
+    <rect x="222" y="102" width="134" height="32" rx="5" fill="#0f172a" stroke="#34d399" stroke-width="1.5" class="pulseNode"/>
+    <text x="289" y="122" text-anchor="middle" fill="#d1fae5" font-size="11.5" class="mono">ts_parser.Bind()</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="356" y1="118" x2="408" y2="118" stroke="#34d399" stroke-width="1.5"/>
+    <polygon points="408,114 416,118 408,122" fill="#34d399"/>
+
+    <!-- Node 3: graph.dot -->
+    <rect x="418" y="102" width="144" height="32" rx="5" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" class="pulseNode"/>
+    <text x="490" y="122" text-anchor="middle" fill="#fef3c7" font-size="11.5" class="mono">ExportCallGraph()</text>
+
+    <!-- Bottom Row inside Screen: C++ HTTP Server Status -->
+    <text x="42" y="158" fill="#a78bfa" font-size="11.5" class="mono">[CPP_WEB_SERVER] POSIX Socket Listener :8080 ──► Epoll Event Loop [ACTIVE]</text>
+    <text x="42" y="176" fill="#94a3b8" font-size="11" class="mono">github.com  │  Go · C++ · Linux · Distributed Tracing</text>
+
+    <!-- Interactive Blinking Cursor Line -->
+    <text x="24" y="212" fill="#e2e8f0" font-size="12" class="mono">parnika@systems:~$ <tspan fill="#38bdf8">./symphony --target="GSoC / LFX"</tspan></text>
+    <rect x="394" y="200" width="8" height="14" fill="#38bdf8" class="cursor"/>
+
+    <!-- Monitor Stand & Base -->
+    <rect x="278" y="236" width="50" height="22" fill="#334155"/>
+    <rect x="228" y="258" width="150" height="8" rx="3" fill="#475569"/>
+
+    <!-- Pixel Mechanical Keyboard -->
+    <rect x="178" y="274" width="250" height="16" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <line x1="188" y1="279" x2="418" y2="279" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="192" y1="285" x2="414" y2="285" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 4"/>
+  </g>
+
+  <!-- Bottom Caption -->
+  <text x="460" y="326" text-anchor="middle" fill="#64748b" font-size="11.5" class="mono">
+    "Engineering low-level systems with the precision of a violin bow." — Parnika Choudhary
+  </text>
+</svg>
